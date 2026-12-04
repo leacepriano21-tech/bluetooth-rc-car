@@ -15,3 +15,12 @@ jobs:
           sketch-paths: |
             - firmware/bluetooth_rc_car
           enable-warnings-report: true
+          sketches-report-path: sketches-reports
+      # The sketches report holds the compiler warning count; upload it so the
+      # count can be seen in the run's artifacts.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sketches-report
+          path: sketches-reports
+          if-no-files-found: warn
